@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joy Jelimo Portfolio</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f9fa;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      background: #0077b6;
+      padding: 1rem;
+      transition: background 0.3s;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      display: none;
+      padding: 3rem 2rem;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .home {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .home h1 span {
+      color: #0077b6;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 4px solid #0077b6;
+    }
+
+    .skills {
+      list-style: square;
+      padding-left: 1.5rem;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .project {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .btn, button {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover, button:hover {
+      background: #005f8c;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Social icons */
+    .social-icons {
+      margin-top: 1rem;
+    }
+
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #00b4d8;
+    }
+
+    /* Dark Mode Styles */
+    body.dark {
+      background: #121212;
+      color: #f1f1f1;
+    }
+
+    body.dark header {
+      background: #222;
+    }
+
+    body.dark .home h1 span {
+      color: #00b4d8;
+    }
+
+    body.dark .project {
+      background: #1e1e1e;
+      color: #f1f1f1;
+    }
+
+    body.dark footer {
+      background: #111;
+    }
+
+    .toggle-dark {
+      background: #fff;
+      color: #333;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toggle-dark:hover {
+      background: #ddd;
+    }
+
+    body.dark .toggle-dark {
+      background: #444;
+      color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h2>Joy Jelimo</h2>
+      <ul>
+        <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+        <li><a href="#" class="nav-link" data-target="projects">Projects</a></li>
+        <li><a href="#" class="nav-link" data-target="skills">Skills</a></li>
+        <li><a href="#" class="nav-link" data-target="contact">Contact</a></li>
+        <li><button class="toggle-dark" id="darkModeBtn">🌙 Dark Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="home active">
+    <div class="container">
+      <img src="C:\Users\hp\Pictures\download.jpg" alt="Profile Picture" class="profile-pic">
+      <h1>Hello, I'm <span>Joy Jelimo</span></h1>
+      <p>Aspiring ICT Professional | Networking | Database | System Development</p>
+      <a href="#" class="btn nav-link" data-target="contact">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h1>My Projects</h1>
+    <div class="project-list">
+      <div class="project">
+        <h3>Hospital ICT Infrastructure Study</h3>
+        <p>Analyzed and documented hospital systems, networking, and ICT infrastructure.</p>
+      </div>
+      <div class="project">
+        <h3>Database Management Project</h3>
+        <p>Designed and managed relational databases for student records.</p>
+      </div>
+      <div class="project">
+        <h3>Networking Lab</h3>
+        <p>Configured and managed LAN and wireless networks for training institutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h1>My Skills</h1>
+    <ul class="skills">
+      <li>Database Management (SQL, MySQL)</li>
+      <li>Networking (LAN, WAN, Configuration)</li>
+      <li>Web Development (HTML, CSS, JavaScript)</li>
+      <li>ICT Security & Policies</li>
+      <li>System Analysis & Design</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h1>Contact Me</h1>
+    <p><strong>Email:</strong> <a href="mailto:joychebii42@gmail.com">joychebii42@gmail.com</a></p>
+    <p><strong>Phone:</strong> <a href="tel:+254708000135">0708 000 135</a></p>
+
+    <!-- Direct CV Download button -->
+    <a href="C:\Users\hp\Downloads\JOY CHEBII CV.pdf" download="C:\Users\hp\Downloads\JOY CHEBII CV.pdf">
+      <button>Download CV</button>
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2025 Joy Jelimo | Portfolio</p>
+    <div class="social-icons">
+      <a href="https://instagram.com/chebii.joy" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://twitter.com/@chebiijoy56536" target="_blank"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation between sections
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section");
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (link.dataset.target) {
+          navLinks.forEach(l => l.classList.remove("active"));
+          sections.forEach(s => s.classList.remove("active"));
+          link.classList.add("active");
+          document.getElementById(link.dataset.target).classList.add("active");
+        }
+      });
+    });
+
+    // Dark Mode Toggle
+    const darkBtn = document.getElementById("darkModeBtn");
+    darkBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      darkBtn.textContent = document.body.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+  </script>
+</body>
+</html>
